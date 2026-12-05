@@ -448,7 +448,7 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                           <span className="font-medium text-yellow-600 dark:text-yellow-400">{rp.rating}</span>
                           <span>({rp.reviews})</span>
                         </div>
-                        <span>销量 {rp.sales}</span>
+                        <span>{rp.price > 0 ? `销量 ${rp.sales}` : '查看免费内容'}</span>
                       </div>
                     </Link>
                   ))}
@@ -460,8 +460,10 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
           <aside className="lg:col-span-1">
             <div className="bg-background border rounded-lg p-6 sticky top-4">
               <div className="mb-6">
-                <div className="text-3xl font-bold mb-2">${prompt.price}</div>
-                <p className="text-sm text-muted-foreground">一次性购买，终身使用</p>
+                <div className="text-3xl font-bold mb-2">{prompt.price > 0 ? `$${prompt.price}` : '免费'}</div>
+                <p className="text-sm text-muted-foreground">
+                  {prompt.price > 0 ? '一次性购买，终身使用' : '无需购买，可直接复制'}
+                </p>
               </div>
 
               {prompt.price > 0 ? (
@@ -512,10 +514,12 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                   <CheckCircle className="w-5 h-5 text-green-500" />
                   <span>免费更新</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>30天退款保证</span>
-                </div>
+                {prompt.price > 0 && (
+                  <div className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>30天退款保证</span>
+                  </div>
+                )}
               </div>
 
               <hr className="my-6" />
@@ -552,10 +556,6 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                   <div className="flex justify-between">
                     <dt className="text-muted-foreground">格式</dt>
                     <dd>{prompt.type === 'skill' ? 'SKILL.md' : '文本'}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">更新时间</dt>
-                    <dd>2026年8月</dd>
                   </div>
                 </dl>
               </div>
