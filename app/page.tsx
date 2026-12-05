@@ -1,14 +1,11 @@
 import Link from 'next/link'
-import { Sparkles, TrendingUp, Users, Shield, RefreshCw, Star, CheckCircle, Gift } from 'lucide-react'
+import { Sparkles, TrendingUp, Users, Shield, Star, CheckCircle, Gift } from 'lucide-react'
 import { getFeaturedPrompts, getCategories } from '@/lib/prompts'
 import { Metadata } from 'next'
 import { TrendingPrompts } from './components/trending-prompts'
 import { NewsletterSubscribe } from './components/newsletter-subscribe'
 import { StructuredData } from './components/structured-data'
 import { FAQSchema } from './components/faq-schema'
-
-// 使用构建时的固定日期
-const LAST_UPDATED = '2026年8月1日'
 
 const HOME_FAQS = [
   {
@@ -109,16 +106,6 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* Update Time Banner */}
-      <div className="bg-muted/30 border-b">
-        <div className="container mx-auto px-4 py-2">
-          <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <RefreshCw className="w-3 h-3" />
-            <span>最后更新：{LAST_UPDATED}</span>
-          </div>
-        </div>
-      </div>
-
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-4 text-center">
@@ -180,8 +167,8 @@ export default async function Home() {
             <div className="flex items-center gap-3 justify-center">
               <TrendingUp className="w-6 h-6 text-orange-500" />
               <div className="text-sm">
-                <div className="font-semibold">每日更新</div>
-                <div className="text-muted-foreground">持续新增优质内容</div>
+                <div className="font-semibold">多场景模板</div>
+                <div className="text-muted-foreground">覆盖写作、编程、设计与营销</div>
               </div>
             </div>
           </div>
@@ -280,7 +267,9 @@ export default async function Home() {
                       <span>{prompt.rating}</span>
                       <span className="text-muted-foreground">({prompt.reviews})</span>
                     </div>
-                    <div className="text-sm text-muted-foreground">{prompt.sales} 购买</div>
+                    <div className="text-sm text-muted-foreground">
+                      {prompt.price > 0 ? `${prompt.sales} 次购买` : '查看免费提示词'}
+                    </div>
                   </div>
                 </div>
               </Link>
