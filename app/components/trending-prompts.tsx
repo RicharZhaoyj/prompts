@@ -34,15 +34,17 @@ export async function TrendingPrompts() {
                   <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                   {prompt.rating}
                 </span>
-                <span className="flex items-center gap-1">
-                  <Download className="w-3 h-3" />
-                  {prompt.sales}
-                </span>
+                {prompt.price > 0 && (
+                  <span className="flex items-center gap-1">
+                    <Download className="w-3 h-3" />
+                    {prompt.sales}
+                  </span>
+                )}
               </div>
             </div>
 
             <div className="flex-shrink-0 font-semibold">
-              ${prompt.price}
+              {prompt.price > 0 ? `${prompt.price}` : '免费'}
             </div>
           </Link>
         ))}

@@ -195,10 +195,14 @@ export default async function PromptsPage({
                       <span className="text-sm text-muted-foreground">({prompt.reviews} 条评价)</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-lg font-bold">${prompt.price}</span>
-                        <span className="text-sm text-muted-foreground ml-2">已售 {prompt.sales}</span>
-                      </div>
+                      {prompt.price > 0 ? (
+                        <div>
+                          <span className="text-lg font-bold">${prompt.price}</span>
+                          <span className="text-sm text-muted-foreground ml-2">已售 {prompt.sales}</span>
+                        </div>
+                      ) : (
+                        <span className="text-sm font-medium text-green-700 dark:text-green-400">查看免费提示词</span>
+                      )}
                       <span className="text-xs text-muted-foreground">作者: {prompt.author_name}</span>
                     </div>
                   </div>
