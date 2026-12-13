@@ -207,7 +207,9 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                   {prompt.rating} ({prompt.reviews} 条评价)
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  {prompt.type === 'skill' ? `⬇️ ${prompt.sales} 安装` : `已售出 ${prompt.sales}`}
+                  {prompt.price > 0
+                    ? (prompt.type === 'skill' ? `⬇️ ${prompt.sales} 安装` : `已售出 ${prompt.sales}`)
+                    : '免费使用'}
                 </span>
               </div>
               <h1 className="text-3xl font-bold mb-4">{prompt.title}</h1>
@@ -573,7 +575,7 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                   <div>
                     <p className="font-medium">{prompt.author_name}</p>
                     <p className="text-sm text-muted-foreground">
-                      6个提示词 · {prompt.sales}次销售
+                      6个提示词{prompt.price > 0 && ` · ${prompt.sales}次销售`}
                     </p>
                   </div>
                 </div>
