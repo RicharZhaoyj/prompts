@@ -22,11 +22,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: '提示词真的免费吗？',
-    answer: '是的！内测期间所有提示词完全免费。无需注册，即可浏览和使用所有提示词。'
+    answer: '免费提示词可无需注册浏览和复制，其他条目以详情页为准。'
   },
   {
     question: '如何成为创作者？',
-    answer: '只需通过提交表单提交你的第一个提示词即可。无需申请！我们会审核你的提交，并在24-48小时内给你反馈。'
+    answer: '只需通过提交表单提交你的第一个提示词即可。无需申请！审核与展示时间以实际确认结果为准。'
   },
   {
     question: '支持哪些AI工具？',
@@ -34,11 +34,11 @@ const faqs = [
   },
   {
     question: '提示词审核需要多长时间？',
-    answer: '我们通常在24-48小时内审核所有提交。审核通过后，你的提示词将立即上线展示。'
+    answer: '暂无已确认的审核时限。'
   },
   {
     question: '我可以分享免费提示词吗？',
-    answer: '可以！我们鼓励创作者提供免费提示词来帮助社区。免费提示词同样需要审核，但优先级更高。'
+    answer: '可以！我们鼓励创作者提供免费提示词来帮助社区。提交及展示以实际确认为准。'
   }
 ]
 
@@ -152,7 +152,7 @@ export default function DocsPage() {
               <h3 className="text-lg font-semibold mb-3">什么是PromptMarket？</h3>
               <p className="text-muted-foreground mb-4">
                 PromptMarket是一个AI提示词社区，创作者可以在这里分享他们的提示词，
-                大家可以发现用于各种AI工具（包括ChatGPT、Midjourney、Stable Diffusion等）的高质量、经过测试的提示词。
+                大家可以发现用于各种AI工具（包括ChatGPT、Midjourney、Stable Diffusion等）的提示词模板。
               </p>
               <p className="text-muted-foreground">
                 无论你是想提高工作效率、增强创意项目，还是将你的AI专业知识分享给社区，
@@ -169,7 +169,7 @@ export default function DocsPage() {
               <h3 className="text-lg font-semibold mb-3">如何使用提示词</h3>
               <ol className="list-decimal pl-6 space-y-3 text-muted-foreground">
                 <li>浏览提示词库，使用我们的分类和筛选功能找到你需要的提示词</li>
-                <li>点击提示词查看详情、预览和评价</li>
+                <li>点击提示词查看详情与使用说明</li>
                 <li>复制提示词内容</li>
                 <li>粘贴到你喜欢的AI工具中使用</li>
                 <li>根据需要调整提示词变量</li>
@@ -183,7 +183,7 @@ export default function DocsPage() {
                 <li>访问提示词提交页面</li>
                 <li>填写提示词信息：标题、描述、分类等</li>
                 <li>提交你的提示词，我们会审核内容</li>
-                <li>审核通过后，你的提示词将在社区展示</li>
+                <li>展示结果以实际确认为准</li>
               </ol>
               <div className="mt-4 p-4 bg-muted/50 rounded-lg">
                 <p className="text-sm">
@@ -206,7 +206,7 @@ export default function DocsPage() {
               </p>
               <div className="space-y-2 text-sm">
                 <p><strong>邮箱:</strong> support@prompts.link.cn</p>
-                <p><strong>响应时间:</strong> 通常在24小时内</p>
+                <p><strong>响应时间:</strong> 未承诺固定响应时间</p>
               </div>
             </div>
 
@@ -216,7 +216,7 @@ export default function DocsPage() {
                 <div>
                   <h4 className="font-medium mb-1">提示词真的免费吗？</h4>
                   <p className="text-sm text-muted-foreground">
-                    是的！内测期间所有提示词完全免费。
+                    免费提示词可无需注册复制，其他条目以详情页为准。
                   </p>
                 </div>
                 <div>

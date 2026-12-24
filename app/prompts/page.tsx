@@ -95,20 +95,6 @@ export default async function PromptsPage({
                 </div>
               </div>
 
-              <div className="mb-6">
-                <label className="text-sm font-medium mb-2 block">评分</label>
-                <div className="space-y-2">
-                  {[4, 3, 2, 1].map((star) => (
-                    <label key={star} className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" className="rounded" />
-                      <span className="flex items-center gap-1">
-                        {star}+ <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
               <button className="w-full py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90">
                 应用筛选
               </button>
@@ -155,11 +141,10 @@ export default async function PromptsPage({
               <div className="flex items-center gap-2">
                 <span className="text-sm">排序:</span>
                 <select className="border rounded-md px-3 py-1 text-sm">
-                  <option>热门</option>
+                  <option>默认</option>
                   <option>最新</option>
                   <option>价格: 低到高</option>
                   <option>价格: 高到低</option>
-                  <option>评分</option>
                 </select>
               </div>
             </div>
@@ -187,23 +172,14 @@ export default async function PromptsPage({
                     <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
                       {prompt.description}
                     </p>
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="flex items-center gap-1 text-sm">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        {prompt.rating}
-                      </span>
-                      <span className="text-sm text-muted-foreground">({prompt.reviews} 条评价)</span>
-                    </div>
                     <div className="flex items-center justify-between">
                       {prompt.price > 0 ? (
                         <div>
                           <span className="text-lg font-bold">${prompt.price}</span>
-                          <span className="text-sm text-muted-foreground ml-2">已售 {prompt.sales}</span>
                         </div>
                       ) : (
                         <span className="text-sm font-medium text-green-700 dark:text-green-400">查看免费提示词</span>
                       )}
-                      <span className="text-xs text-muted-foreground">作者: {prompt.author_name}</span>
                     </div>
                   </div>
                 </Link>

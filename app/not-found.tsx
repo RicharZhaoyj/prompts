@@ -46,7 +46,7 @@ export default function NotFound() {
           <ul className="text-sm text-muted-foreground space-y-2">
             <li>• 检查URL是否正确</li>
             <li>• 使用搜索功能查找提示词</li>
-            <li>• 浏览我们的热门提示词</li>
+            <li>• 浏览我们的提示词目录</li>
             <li>• 联系我们的支持团队</li>
           </ul>
         </div>

@@ -11,14 +11,6 @@ import type { Prompt } from '@/lib/types'
 import { SKILL_PLATFORMS } from '@/lib/prompts'
 import { analytics } from '@/app/components/analytics'
 
-// 评论类型
-interface Review {
-  name: string
-  rating: number
-  date: string
-  text: string
-}
-
 // 分类工具推荐映射
 const CATEGORY_TOOLS: Record<string, Array<{name: string, description: string, icon: string}>> = {
   '写作': [
@@ -108,7 +100,7 @@ const getNewsKeywords = (category: string) => {
   return CATEGORY_NEWS['默认']
 }
 
-export default function PromptDetailClient({ prompt, reviews = [], relatedPrompts = [] }: { prompt: Prompt; reviews?: Review[]; relatedPrompts?: Prompt[] }) {
+export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { prompt: Prompt; relatedPrompts?: Prompt[] }) {
   const [copied, setCopied] = useState(false)
   const [isCheckingOut, setIsCheckingOut] = useState(false)
   const { showToast } = useToast()
@@ -202,28 +194,12 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                 }`}>
                   {prompt.type === 'skill' ? '✨ AI技能' : prompt.category}
                 </span>
-                <span className="flex items-center gap-1 text-sm">
-                  <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  {prompt.rating} ({prompt.reviews} 条评价)
-                </span>
                 <span className="text-sm text-muted-foreground">
-                  {prompt.price > 0
-                    ? (prompt.type === 'skill' ? `⬇️ ${prompt.sales} 安装` : `已售出 ${prompt.sales}`)
-                    : '免费使用'}
+                  {prompt.price > 0 ? '查看详情' : '免费使用'}
                 </span>
               </div>
               <h1 className="text-3xl font-bold mb-4">{prompt.title}</h1>
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-primary font-semibold">
-                      {prompt.author_name.charAt(0)}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-medium">{prompt.author_name}</p>
-                  </div>
-                </div>
                 <div className="flex items-center gap-4 ml-auto">
                   <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
                     <Heart className="w-4 h-4" />
@@ -258,7 +234,7 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                     </>
                   ) : (
                     <>
-                      <li>完整且经过测试的提示词</li>
+                      <li>提示词内容</li>
                       <li>使用示例</li>
                       <li>自定义建议</li>
                     </>
@@ -365,37 +341,6 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
               />
             </div>
 
-            <div>
-              <h2 className="text-xl font-semibold mb-4">用户评价 ({prompt.reviews}条)</h2>
-              <div className="space-y-6">
-                {reviews.length > 0 ? (
-                  reviews.map((review, index) => (
-                  <div key={index} className="border-b pb-6 last:border-0">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="font-medium">{review.name}</span>
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-4 h-4 ${
-                              i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="text-sm text-muted-foreground">{review.date}</span>
-                    </div>
-                    <p className="text-muted-foreground">{review.text}</p>
-                  </div>
-                ))
-                ) : (
-                  <p className="text-muted-foreground text-center py-8">
-                    暂无评价，成为第一个评价的用户吧！
-                  </p>
-                )}
-              </div>
-            </div>
-
             {/* 相关提示词推荐 (降低跳出率) */}
             {relatedPrompts.length > 0 && (
               <div className="mt-12 pt-8 border-t">
@@ -445,12 +390,7 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                         {rp.description}
                       </p>
                       <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                          <span className="font-medium text-yellow-600 dark:text-yellow-400">{rp.rating}</span>
-                          <span>({rp.reviews})</span>
-                        </div>
-                        <span>{rp.price > 0 ? `销量 ${rp.sales}` : '查看免费内容'}</span>
+                        <span>{rp.price > 0 ? '查看详情' : '查看免费内容'}</span>
                       </div>
                     </Link>
                   ))}
@@ -464,7 +404,7 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
               <div className="mb-6">
                 <div className="text-3xl font-bold mb-2">{prompt.price > 0 ? `$${prompt.price}` : '免费'}</div>
                 <p className="text-sm text-muted-foreground">
-                  {prompt.price > 0 ? '一次性购买，终身使用' : '无需购买，可直接复制'}
+                  {prompt.price > 0 ? '价格以实际购买页面为准' : '无需购买，可直接复制'}
                 </p>
               </div>
 
@@ -479,8 +419,8 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                     {isCheckingOut ? '正在准备支付…' : '登录并立即购买'}
                   </button>
                   <div className="text-center text-sm text-muted-foreground mb-6">
-                    <p>支付成功后解锁完整内容</p>
-                    <p>一次购买，终身使用</p>
+                    <p>购买流程以实际验证结果为准</p>
+                    <p>交易条件以实际购买页面为准</p>
                   </div>
                 </>
               ) : (
@@ -502,27 +442,6 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                 <Heart className="w-5 h-5" />
                 加入愿望清单
               </button>
-
-              <div className="space-y-4 text-sm">
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>即时数字交付</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>终身访问权限</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>免费更新</span>
-                </div>
-                {prompt.price > 0 && (
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500" />
-                    <span>30天退款保证</span>
-                  </div>
-                )}
-              </div>
 
               <hr className="my-6" />
 
@@ -562,24 +481,6 @@ export default function PromptDetailClient({ prompt, reviews = [], relatedPrompt
                 </dl>
               </div>
 
-              <hr className="my-6" />
-
-              <div>
-                <h3 className="font-semibold mb-3">作者信息</h3>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-primary font-bold text-lg">
-                      {prompt.author_name.charAt(0)}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-medium">{prompt.author_name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      6个提示词{prompt.price > 0 && ` · ${prompt.sales}次销售`}
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* 推荐配套工具 */}

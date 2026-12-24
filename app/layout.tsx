@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'PromptMarket',
     title: 'PromptMarket - AI提示词库（免费与付费）',
-    description: '发现高质量免费提示词与精选付费模板，支持创作者持续更新',
+    description: '发现高质量免费提示词与精选付费模板，按详情页使用',
     url: 'https://prompts.link.cn',
     images: [
       {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'PromptMarket - AI提示词库（免费与付费）',
-    description: '发现高质量免费提示词与精选付费模板，支持创作者持续更新',
+    description: '发现高质量免费提示词与精选付费模板，按详情页使用',
     images: ['https://prompts.link.cn/og-image.png'],
   },
   alternates: {
@@ -98,7 +98,7 @@ export default function RootLayout({
                       <span className="font-bold">PromptMarket</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      AI提示词库，免费内容可直接使用，精选付费模板支持创作者持续更新。
+                      AI提示词库，免费内容可直接使用，其他条目以详情页为准。
                     </p>
                   </div>
                   <div>
@@ -116,7 +116,7 @@ export default function RootLayout({
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-4">热门分类</h3>
+                    <h3 className="font-semibold mb-4">提示词分类</h3>
                     <div className="flex flex-wrap gap-2">
                       <Link href="/skills" className="inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-purple-500/10 to-pink-500/10 text-purple-700 dark:text-purple-400 rounded-full text-xs hover:from-purple-500/20 hover:to-pink-500/20 transition-colors font-medium">
                         <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-[9px] px-1 rounded font-bold">NEW</span>

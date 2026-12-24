@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Star, CheckCircle, Clock } from 'lucide-react'
-import { getPromptById, getPromptReviews, getRelatedPrompts } from '@/lib/prompts'
+import { getPromptById, getRelatedPrompts } from '@/lib/prompts'
 import { Metadata } from 'next'
 import PromptDetailClient from './prompt-detail-client'
 import { StructuredData } from '@/app/components/structured-data'
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: prompt.title,
     description: prompt.price > 0
-      ? `${prompt.description} - 高质量的${prompt.category}提示词，${prompt.rating}星评价，${prompt.sales}人已购买。`
+      ? `${prompt.description} - ${prompt.category}提示词详情。`
       : `${prompt.description} - 免费${prompt.category}${prompt.type === 'skill' ? '技能' : '提示词'}，无需购买。`,
     keywords: seoKeywords,
     openGraph: {
@@ -81,8 +81,6 @@ export default async function PromptDetailPage({
     )
   }
 
-  // 获取该提示词的真实评论
-  const reviews = getPromptReviews(params.id)
   // 获取相关提示词推荐（同分类、同标签）
   const relatedPrompts = getRelatedPrompts(params.id, 6)
 
@@ -95,29 +93,6 @@ export default async function PromptDetailPage({
       ? { ...related, content: related.content.slice(0, 120) }
       : related
   ))
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: prompt.title,
-    description: prompt.description,
-    image: prompt.image_url || '',
-    offers: {
-      '@type': 'Offer',
-      price: String(prompt.price),
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: prompt.author_name,
-      },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: String(prompt.rating),
-      reviewCount: String(prompt.reviews),
-    },
-  }
 
   // FAQPage Schema（根据提示词类型动态生成FAQ）
   const isSkill = prompt.type === 'skill'
@@ -134,7 +109,7 @@ export default async function PromptDetailPage({
           '@type': 'Answer',
           text: isSkill
             ? `${prompt.title}是一个AI技能(SKILL.md格式)，适用于${(prompt as any).skill_platform || '主流AI IDE'}。安装方式：1) 下载SKILL.md文件；2) 在你的AI IDE（如Trae/Cursor）中导入该技能；3) 在对话中调用即可自动执行。详细安装步骤请参考详情页的安装指南。`
-            : `${prompt.title}适用于${prompt.category}场景。使用方法：1) 复制提示词内容；2) 粘贴到ChatGPT/Claude/Midjourney等AI工具中；3) 根据你的具体需求替换占位符内容；4) AI生成结果后可进一步追问优化。${prompt.price > 0 ? `本提示词已被${prompt.sales}+用户使用验证。` : ''}`,
+            : `${prompt.title}适用于${prompt.category}场景。使用方法：1) 复制提示词内容；2) 粘贴到ChatGPT/Claude/Midjourney等AI工具中；3) 根据你的具体需求替换占位符内容；4) AI生成结果后可进一步追问优化。`,
         },
       },
       {
@@ -143,7 +118,7 @@ export default async function PromptDetailPage({
         acceptedAnswer: {
           '@type': 'Answer',
           text: prompt.price > 0
-            ? `本${isSkill ? '技能' : '提示词'}为一次性购买内容，价格为${prompt.price}美元。登录后可在线购买，支付成功后解锁完整内容。`
+            ? `本${isSkill ? '技能' : '提示词'}为一次性购买内容，价格为${prompt.price}美元。登录后可在线购买，购买功能以页面实际状态为准。`
             : `本${isSkill ? '技能' : '提示词'}完全免费使用。${isSkill ? '兼容Trae、Cursor、Windsurf等支持SKILL.md格式的AI IDE。' : '兼容ChatGPT/GPT-4/GPT-5、Claude 3/4、文心一言、通义千问、Kimi等所有主流大语言模型。'}复制后直接粘贴到对应工具即可使用。`,
         },
       },
@@ -152,7 +127,7 @@ export default async function PromptDetailPage({
         name: `如何让AI输出效果更好？有什么使用技巧？`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `3个核心技巧：① 提供具体上下文——把你的项目背景、目标受众、已有素材告诉AI，输出质量提升300%；② 分步迭代——不要一次性让AI完成全部，先出大纲→确认后再展开→最后润色；③ 给参考范例——如果有满意的旧作品，附在提示词后让AI学习风格。更多技巧请参考详情页的使用指南。`,
+          text: `3个核心技巧：① 提供具体上下文——把你的项目背景、目标受众、已有素材告诉AI；② 分步迭代——不要一次性让AI完成全部，先出大纲→确认后再展开→最后润色；③ 给参考范例——如果有满意的旧作品，附在提示词后让AI学习风格。更多技巧请参考详情页的使用指南。`,
         },
       },
     ],
@@ -160,9 +135,9 @@ export default async function PromptDetailPage({
 
   return (
     <>
-      <StructuredData type="product" data={productSchema as any} />
+      {/* 商品结构化报价暂不展示，待购买流程与供给验证后再启用。 */}
       <StructuredData type="faq" data={faqSchema as any} />
-      <PromptDetailClient prompt={clientPrompt} reviews={reviews} relatedPrompts={clientRelatedPrompts} />
+      <PromptDetailClient prompt={clientPrompt} relatedPrompts={clientRelatedPrompts} />
     </>
   )
 }

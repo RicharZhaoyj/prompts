@@ -11,11 +11,6 @@ export type Prompt = {
   /** Skill专用：SKILL.md 原文内容（上传的markdown） */
   skill_md?: string;
   price: number;
-  rating: number;
-  reviews: number;
-  sales: number;
-  author_id: string;
-  author_name: string;
   image_url?: string;
   tags?: string[];
   created_at: string;

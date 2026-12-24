@@ -83,7 +83,7 @@ export default async function SkillsPage({
         name: '如何提交自己开发的AI技能？',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '点击导航栏「提交」按钮，选择「提交AI技能」类型，填写技能标题、分类、描述，上传SKILL.md文件，设置价格（可免费），提交后经过审核即可上架。优质技能还可获得首页推荐位和流量扶持。',
+          text: '点击导航栏「提交」按钮，选择「提交AI技能」类型，填写技能标题、分类、描述，上传SKILL.md文件，设置价格（可免费），提交后经过审核即可上架。审核及展示安排以实际确认为准。',
         },
       },
     ],
@@ -102,7 +102,7 @@ export default async function SkillsPage({
     <div className="min-h-screen">
       <StructuredData type="faq" data={faqSchema as any} />
       <StructuredData type="collection" data={collectionPageSchema as any} />
-      
+
       {/* Hero Section */}
       <div className="bg-gradient-to-br from-violet-600 via-purple-600 to-pink-600 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyem0wLTh2MkgyNHYtMmgxMnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
@@ -110,16 +110,16 @@ export default async function SkillsPage({
           <div className="max-w-3xl mx-auto text-center text-white">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6">
               <span className="bg-white text-purple-600 text-[10px] px-2 py-0.5 rounded-full font-bold">NEW</span>
-              AI技能市场正式上线
+              AI技能目录
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
               释放AI IDE的<span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-amber-400">全部潜能</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
               精选<span className="font-semibold text-white">TRAE、Claude Code、Cursor</span>等平台的AI Agent技能插件<br />
-              一键安装，自动化复杂工作流，效率提升10倍
+              按平台说明配置技能，实际效果需自行测试
             </p>
-            
+
             {/* Search Box */}
             <div className="max-w-2xl mx-auto mb-8">
               <div className="relative">
@@ -137,16 +137,13 @@ export default async function SkillsPage({
             <div className="flex flex-wrap items-center justify-center gap-8 text-white/90">
               <div className="flex items-center gap-2">
                 <Zap className="w-5 h-5 text-yellow-300" />
-                <span><strong className="text-white">{skills.length}+</strong> 精选技能</span>
+                <span><strong className="text-white">{skills.length}</strong> 精选技能</span>
               </div>
               <div className="flex items-center gap-2">
                 <Cpu className="w-5 h-5 text-cyan-300" />
-                <span><strong className="text-white">{skillPlatforms.length}</strong> 支持平台</span>
+                <span><strong className="text-white">{skillPlatforms.length}</strong> 标注平台</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Star className="w-5 h-5 text-yellow-300 fill-yellow-300" />
-                <span><strong className="text-white">4.8</strong> 平均评分</span>
-              </div>
+
             </div>
           </div>
         </div>
@@ -270,11 +267,11 @@ export default async function SkillsPage({
               <div className="flex items-center gap-2">
                 <span className="text-sm text-gray-500">排序:</span>
                 <select className="border rounded-lg px-3 py-2 text-sm bg-white">
-                  <option>热门推荐</option>
+                  <option>默认推荐</option>
                   <option>最新上架</option>
-                  <option>评分最高</option>
+
                   <option>价格: 免费优先</option>
-                  <option>销量最高</option>
+
                 </select>
               </div>
             </div>
@@ -340,7 +337,7 @@ export default async function SkillsPage({
                         <p className="text-sm text-gray-500 mb-4 line-clamp-2 min-h-[2.5rem]">
                           {skill.description}
                         </p>
-                        
+
                         {/* Tags */}
                         {skill.tags && skill.tags.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mb-4">
@@ -359,14 +356,6 @@ export default async function SkillsPage({
 
                         {/* Stats */}
                         <div className="flex items-center justify-between pt-3 border-t border-gray-50">
-                          <div className="flex items-center gap-1">
-                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                            <span className="text-sm font-semibold text-gray-900">{skill.rating}</span>
-                            <span className="text-xs text-gray-400">({skill.reviews})</span>
-                          </div>
-                          <div className="flex items-center gap-1 text-xs text-gray-500">
-                            <span>⬇️ {skill.sales} 安装</span>
-                          </div>
                           <div className="flex items-center gap-1 text-purple-600 font-medium text-sm group-hover:gap-2 transition-all">
                             <span>使用</span>
                             <ArrowRight className="w-4 h-4" />
@@ -453,7 +442,7 @@ export default async function SkillsPage({
                     如何提交自己开发的AI技能？
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    点击导航栏「提交」按钮，选择「提交AI技能」类型，填写技能标题、分类、描述，上传SKILL.md文件，设置价格（可免费），提交后经过审核即可上架。优质技能还可获得首页推荐位和流量扶持。
+                    点击导航栏「提交」按钮，选择「提交AI技能」类型，填写技能标题、分类、描述，上传SKILL.md文件，设置价格（可免费），提交后经过审核即可上架。审核及展示安排以实际确认为准。
                   </p>
                 </div>
               </div>

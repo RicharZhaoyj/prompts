@@ -9,7 +9,7 @@ export async function TrendingPrompts() {
     <div className="bg-background border rounded-xl p-6">
       <div className="flex items-center gap-2 mb-6">
         <Trophy className="w-5 h-5 text-yellow-500" />
-        <h2 className="text-lg font-semibold">热门提示词</h2>
+        <h2 className="text-lg font-semibold">场景推荐</h2>
       </div>
 
       <div className="space-y-4">
@@ -29,18 +29,7 @@ export async function TrendingPrompts() {
               <h3 className="font-medium group-hover:text-primary transition-colors truncate">
                 {prompt.title}
               </h3>
-              <div className="flex items-center gap-3 text-xs text-muted-foreground mt-1">
-                <span className="flex items-center gap-1">
-                  <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                  {prompt.rating}
-                </span>
-                {prompt.price > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Download className="w-3 h-3" />
-                    {prompt.sales}
-                  </span>
-                )}
-              </div>
+              <div className="text-xs text-muted-foreground mt-1">{prompt.category}</div>
             </div>
 
             <div className="flex-shrink-0 font-semibold">

@@ -58,19 +58,20 @@ export default function SubmitClient() {
             <CheckCircle className="w-10 h-10 text-green-500" />
           </div>
           <h1 className="text-2xl font-bold mb-4">
-            {submitType === 'skill' ? 'AI技能提交成功！' : '提示词提交成功！'}
+            {submitType === 'skill' ? 'AI技能草稿准备完成' : '提示词草稿准备完成'}
           </h1>
           <p className="text-muted-foreground mb-8">
             {submitType === 'skill' 
-              ? '你的AI技能已提交！它将被审核后很快在技能市场上发布。'
-              : '你的提示词已提交！它将被审核后很快在市场上发布。'}
+              ? '目前未连接正式提交服务，草稿未上传；返回表单查看并复制。'
+              : '目前未连接正式提交服务，草稿未上传；返回表单查看并复制。'}
           </p>
           <div className="space-y-3">
+            <button onClick={() => setStep(1)} className="w-full py-3 border rounded-md">返回草稿（复制保存）</button>
             <button
               onClick={() => router.push('/dashboard')}
               className="w-full py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90"
             >
-              前往仪表盘
+              查看账户（草稿不会自动保存）
             </button>
             <button
               onClick={() => {
@@ -90,7 +91,7 @@ export default function SubmitClient() {
               }}
               className="w-full py-3 border rounded-md font-medium hover:bg-accent"
             >
-              {submitType === 'skill' ? '提交另一个AI技能' : '提交另一个提示词'}
+              {submitType === 'skill' ? '新建AI技能草稿' : '新建提示词草稿'}
             </button>
           </div>
         </div>
@@ -137,12 +138,12 @@ export default function SubmitClient() {
           </div>
           
           <h1 className="text-3xl font-bold mb-4 text-center">
-            {submitType === 'skill' ? '提交你的AI技能' : '提交你的提示词'}
+            {submitType === 'skill' ? '准备AI技能草稿' : '准备提示词草稿'}
           </h1>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto">
             {submitType === 'skill'
-              ? '分享你的SKILL.md技能插件，支持TRAE、Claude Code、Cursor等平台，今天就开始赚钱'
-              : '分享你的AI专业知识，今天就开始赚钱'}
+              ? '分享你的SKILL.md技能插件，支持TRAE、Claude Code、Cursor等平台，仅作本地草稿准备'
+              : '分享你的AI专业知识，仅作本地草稿准备'}
           </p>
         </div>
       </div>
@@ -438,7 +439,7 @@ export default function SubmitClient() {
                     type="submit"
                     className="flex-1 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90"
                   >
-                    {submitType === 'skill' ? '提交AI技能' : '提交提示词'}
+                    {submitType === 'skill' ? '完成AI技能草稿' : '完成提示词草稿'}
                   </button>
                 </div>
               </div>

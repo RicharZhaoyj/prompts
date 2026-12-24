@@ -10,11 +10,11 @@ import { FAQSchema } from './components/faq-schema'
 const HOME_FAQS = [
   {
     question: 'PromptMarket上的AI提示词是免费的吗？',
-    answer: 'PromptMarket同时提供免费和付费提示词：免费提示词无需注册即可一键复制，部分高级创作者内容会按作者定价。付费内容会在详情页明确标注，现有免费内容会永久免费。',
+    answer: 'PromptMarket同时提供免费和付费提示词：免费提示词无需注册即可一键复制，部分目录条目带价格标注。付费内容会在详情页明确标注，免费内容以详情页标注为准。',
   },
   {
     question: '提示词支持哪些AI工具？怎么使用？',
-    answer: '本站提示词支持所有主流AI工具：ChatGPT/GPT-4/GPT-5、Claude 3/4系列、Midjourney V6/V7、Stable Diffusion XL/Flux、DALL-E 3、文心一言、通义千问等。使用步骤：1) 找到合适的提示词；2) 点击「复制」按钮；3) 粘贴到对应AI工具的输入框即可。每个提示词页面都附有详细的使用场景和示例输出。',
+    answer: '本站提示词支持适用的AI工具：ChatGPT/GPT-4/GPT-5、Claude 3/4系列、Midjourney V6/V7、Stable Diffusion XL/Flux、DALL-E 3、文心一言、通义千问等。使用步骤：1) 找到合适的提示词；2) 点击「复制」按钮；3) 粘贴到对应AI工具的输入框即可。详情页说明适用场景，模型输出需核查。',
   },
   {
     question: '如何写出高质量的ChatGPT提示词？有什么技巧？',
@@ -26,17 +26,17 @@ const HOME_FAQS = [
   },
   {
     question: '我可以提交自己的原创提示词并赚钱吗？',
-    answer: '当然可以！点击首页「成为创作者」按钮即可提交提示词。审核通过后，你可以选择免费分享或设置付费（建议价格5-50元）。免费提示词可以获得更多曝光和粉丝积累，付费提示词每笔销售创作者可获得70%分成。平台还会定期举办创作大赛，设有奖金和首页推荐位奖励。',
+    answer: '可通过提交页了解现有流程，审核、上线及收益安排尚待确认。',
   },
   {
     question: 'PromptMarket和其他提示词网站有什么区别？',
-    answer: '四大差异化：1) 质量优先：每条提示词都经过人工验证+真实AI输出测试，不是爬虫搬运；2) 中文友好：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) 姊妹生态：与AI工具推荐(tools.link.cn)、AI资讯(ai.link.cn)等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) 免费与付费分层：免费内容零门槛，优质付费内容支持创作者持续更新。',
+    answer: '四大差异化：1) 质量优先：按任务场景整理，模型输出需要自行核查；2) 中文友好：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) 姊妹生态：与AI工具推荐(tools.link.cn)、AI资讯(ai.link.cn)等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) 免费与付费分层：免费内容零门槛，部分条目标注价格。',
   },
 ]
 
 export const metadata: Metadata = {
   title: 'AI提示词库2026 | ChatGPT、Midjourney、Claude免费与付费Prompt模板',
-  description: 'PromptMarket收录120+精选ChatGPT、Midjourney、Claude和Stable Diffusion提示词，覆盖写作、编程、设计、营销、办公与副业场景。免费内容一键复制，优质付费模板支持创作者持续更新。',
+  description: 'PromptMarket收录120+精选ChatGPT、Midjourney、Claude和Stable Diffusion提示词，覆盖写作、编程、设计、营销、办公与副业场景。免费内容一键复制，其他条目以详情页为准。',
   keywords: 'AI提示词, ChatGPT提示词, Midjourney提示词, Claude提示词, Stable Diffusion提示词, 提示词模板, 提示词免费, 提示词工程, Prompt市场, AI写作提示词, AI绘画提示词, GPT-5提示词, Flux提示词, AI办公提效, PromptMarket',
   openGraph: {
     title: 'AI提示词库2026 | ChatGPT、Midjourney、Claude免费与付费Prompt模板',
@@ -118,9 +118,9 @@ export default async function Home() {
             <span className="text-primary">AI提示词</span> 提升你的效率
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            免费提示词可直接使用，另有精选付费模板支持创作者持续更新，涵盖写作、编程、设计、营销等多个场景。
+            免费提示词可直接使用，另有部分条目标注价格，涵盖写作、编程、设计、营销等多个场景。
             <br />
-            无需注册，直接使用。帮助 1,580+ 用户提升工作效率。
+            免费模板无需注册即可复制。
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -153,15 +153,15 @@ export default async function Home() {
             <div className="flex items-center gap-3 justify-center">
               <Shield className="w-6 h-6 text-blue-500" />
               <div className="text-sm">
-                <div className="font-semibold">已验证质量</div>
-                <div className="text-muted-foreground">每个提示词经过测试</div>
+                <div className="font-semibold">明确使用条件</div>
+                <div className="text-muted-foreground">输出需人工核查</div>
               </div>
             </div>
             <div className="flex items-center gap-3 justify-center">
               <Users className="w-6 h-6 text-purple-500" />
               <div className="text-sm">
-                <div className="font-semibold">1,580+ 用户</div>
-                <div className="text-muted-foreground">正在使用我们的提示词</div>
+                <div className="font-semibold">实用场景</div>
+                <div className="text-muted-foreground">按需求浏览模板</div>
               </div>
             </div>
             <div className="flex items-center gap-3 justify-center">
@@ -183,27 +183,27 @@ export default async function Home() {
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <TrendingUp className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">精选热门提示词</h3>
+              <h3 className="text-lg font-semibold mb-2">场景推荐</h3>
               <p className="text-muted-foreground">
-                精心挑选最受欢迎和实用的提示词，持续更新
+                按任务场景推荐，可自行调整
               </p>
             </div>
             <div className="text-center p-6">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <Users className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">真实用户反馈</h3>
+              <h3 className="text-lg font-semibold mb-2">使用说明</h3>
               <p className="text-muted-foreground">
-                基于真实使用场景优化，经过大量用户验证
+                提供模板结构与适用场景
               </p>
             </div>
             <div className="text-center p-6">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">质量保证</h3>
+              <h3 className="text-lg font-semibold mb-2">自主调整</h3>
               <p className="text-muted-foreground">
-                所有提示词都经过测试，确保有效性和实用性
+                根据实际输入检查输出，不保证特定结果
               </p>
             </div>
           </div>
@@ -262,13 +262,9 @@ export default async function Home() {
                   <h3 className="font-semibold mb-2 line-clamp-2">{prompt.title}</h3>
                   <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{prompt.description}</p>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-sm">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      <span>{prompt.rating}</span>
-                      <span className="text-muted-foreground">({prompt.reviews})</span>
-                    </div>
+                    <span className="text-xs text-muted-foreground">按场景推荐</span>
                     <div className="text-sm text-muted-foreground">
-                      {prompt.price > 0 ? `${prompt.sales} 次购买` : '查看免费提示词'}
+                      {prompt.price > 0 ? '查看详情' : '查看免费提示词'}
                     </div>
                   </div>
                 </div>
@@ -290,7 +286,7 @@ export default async function Home() {
       {/* Trending Prompts Sidebar Preview */}
       <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">热门提示词</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">场景推荐</h2>
           <div className="max-w-3xl mx-auto">
             <TrendingPrompts />
           </div>
@@ -315,25 +311,25 @@ export default async function Home() {
               <div>
                 <h3 className="text-lg font-semibold mb-3 text-foreground">🎯 精选高质量提示词模板</h3>
                 <p className="text-sm leading-relaxed">
-                  我们的提示词库收录了 120+ 经过人工验证的 AI 提示词模板，覆盖 ChatGPT 提示词、Midjourney 提示词、Claude 提示词、Stable Diffusion 提示词和 Flux 提示词等主流 AI 工具。每个提示词都经过真实 AI 输出测试，确保一键复制即可获得高质量结果。无论你是 AI 新手还是资深用户，都能在这里找到适合自己场景的 Prompt 模板。
+                  我们的提示词库收录了 多种 AI 提示词模板，覆盖 ChatGPT 提示词、Midjourney 提示词、Claude 提示词、Stable Diffusion 提示词和 Flux 提示词等主流 AI 工具。模板供参考，请核查模型输出。无论你是 AI 新手还是资深用户，都能在这里找到适合自己场景的 Prompt 模板。
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold mb-3 text-foreground">📚 全场景覆盖</h3>
                 <p className="text-sm leading-relaxed">
-                  提示词分类涵盖 AI 写作（公众号文章、小红书文案、SEO内容）、AI 编程（代码生成、Code Review、Debug）、AI 绘画（Midjourney 绘图、Stable Diffusion 出图、Flux 图像生成）、AI 营销（广告文案、邮件营销、社媒运营）、AI 办公（PPT 大纲、会议纪要、数据分析）和 AI 副业变现等热门场景。每个分类下都有多个精选提示词供你免费使用。
+                  提示词分类涵盖 AI 写作（公众号文章、小红书文案、SEO内容）、AI 编程（代码生成、Code Review、Debug）、AI 绘画（Midjourney 绘图、Stable Diffusion 出图、Flux 图像生成）、AI 营销（广告文案、邮件营销、社媒运营）、AI 办公（PPT 大纲、会议纪要、数据分析）和 AI 副业变现等热门场景。免费条目以页面标注为准。
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold mb-3 text-foreground">⚡ 即用型提示词工程</h3>
                 <p className="text-sm leading-relaxed">
-                  所有提示词都遵循提示词工程最佳实践，采用 CRISPE 框架（Capacity & Role + Insight + Statement + Personality + Experiment）和 CoT（Chain of Thought）思维链技术，让 AI 输出更精准、更有逻辑。每个提示词页面都附有使用场景说明、示例输出和参数调优建议，帮助你快速掌握提示词工程技巧。
+                  可使用明确角色、背景、任务和输出格式等提示词写法。可根据任务调整参数和输出结构，帮助你快速掌握提示词工程技巧。
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold mb-3 text-foreground">🔄 持续更新，免费与付费分层</h3>
                 <p className="text-sm leading-relaxed">
-                  PromptMarket 提供无需注册即可使用的免费提示词，也提供由创作者定价的高级模板。我们持续跟踪 AI 工具更新（GPT-5、Midjourney V7、Claude 4 等），同步更新提示词库，确保你始终用到最新有效的 Prompt。同时支持创作者提交原创提示词，平台审核通过后可获得 70% 分成，构建良性循环的提示词生态。
+                  PromptMarket 提供无需注册即可使用的免费提示词，其他条目以详情页为准。请根据使用工具的当前版本调整模板。同时提交及后续安排以实际确认结果为准。
                 </p>
               </div>
             </div>
@@ -370,7 +366,7 @@ export default async function Home() {
                 提示词支持哪些AI工具？怎么使用？
               </h3>
               <p className="text-muted-foreground pl-9 leading-relaxed">
-                本站提示词支持所有主流AI工具：<strong>ChatGPT/GPT-4/GPT-5</strong>、<strong>Claude 3/4系列</strong>、<strong>Midjourney V6/V7</strong>、<strong>Stable Diffusion XL/Flux</strong>、DALL-E 3、文心一言、通义千问等。<strong>使用步骤</strong>：1) 浏览分类或搜索找到合适的提示词；2) 点击「复制」按钮；3) 粘贴到对应AI工具的输入框即可。每个提示词页面都附有详细的使用场景和示例输出。
+                本站提示词支持适用的AI工具：<strong>ChatGPT/GPT-4/GPT-5</strong>、<strong>Claude 3/4系列</strong>、<strong>Midjourney V6/V7</strong>、<strong>Stable Diffusion XL/Flux</strong>、DALL-E 3、文心一言、通义千问等。<strong>使用步骤</strong>：1) 浏览分类或搜索找到合适的提示词；2) 点击「复制」按钮；3) 粘贴到对应AI工具的输入框即可。详情页说明适用场景，模型输出需核查。
               </p>
             </div>
             <div className="bg-background rounded-xl p-6 border border-border/50 hover:border-primary/30 transition-colors">
@@ -397,7 +393,7 @@ export default async function Home() {
                 我可以提交自己的原创提示词并赚钱吗？
               </h3>
               <p className="text-muted-foreground pl-9 leading-relaxed">
-                当然可以！点击首页<strong>「成为创作者」</strong>按钮即可提交提示词。审核通过后，你可以选择<strong>免费分享</strong>或<strong>设置付费</strong>（建议价格5-50元）。免费提示词可以获得更多曝光和粉丝积累，付费提示词每笔销售<strong>创作者可获得70%分成</strong>。平台还会定期举办创作大赛，设有奖金和首页推荐位奖励。欢迎到<Link href="/submit" className="text-primary hover:underline font-medium">提交页面</Link>了解详情！
+                可查看<Link href="/submit" className="text-primary hover:underline font-medium">提交页面</Link>。审核、上线及收益安排尚待确认。
               </p>
             </div>
             <div className="bg-background rounded-xl p-6 border border-border/50 hover:border-primary/30 transition-colors">
@@ -406,7 +402,7 @@ export default async function Home() {
                 PromptMarket和其他提示词网站有什么区别？
               </h3>
               <p className="text-muted-foreground pl-9 leading-relaxed">
-                <strong>四大差异化</strong>：1) <strong>质量优先</strong>：每条提示词都经过人工验证+真实AI输出测试，不是爬虫搬运；2) <strong>中文友好</strong>：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) <strong>姊妹生态</strong>：与<Link href="https://tools.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI工具推荐</Link>、<Link href="https://ai.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI资讯</Link>等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) <strong>免费与付费分层</strong>：免费内容零门槛，优质付费内容支持创作者持续更新。
+                <strong>四大差异化</strong>：1) <strong>质量优先</strong>：按任务场景整理，模型输出需要自行核查；2) <strong>中文友好</strong>：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) <strong>姊妹生态</strong>：与<Link href="https://tools.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI工具推荐</Link>、<Link href="https://ai.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI资讯</Link>等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) <strong>免费与付费分层</strong>：免费内容零门槛，部分条目标注价格。
               </p>
             </div>
           </div>
@@ -566,7 +562,7 @@ export default async function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">准备好提升你的工作效率了吗？</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            加入 1,580+ 用户，发现完美的AI提示词！
+            按工作场景查找 AI 提示词。
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
