@@ -318,16 +318,16 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
                   </div>
                 ) : (
                   <>
-                    <pre className="whitespace-pre-wrap text-sm font-mono">
-                      {prompt.content}
-                    </pre>
                     <button
                       onClick={handleCopyPrompt}
-                      className="absolute top-4 right-4 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium flex items-center gap-2 hover:bg-primary/90"
+                      className="ml-auto mb-4 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium flex items-center gap-2 hover:bg-primary/90"
                     >
                       <Copy className="w-4 h-4" />
                       {copied ? '已复制！' : prompt.type === 'skill' ? '复制技能代码' : '复制提示词'}
                     </button>
+                    <pre className="whitespace-pre-wrap break-words text-sm font-mono">
+                      {prompt.content}
+                    </pre>
                   </>
                 )}
               </div>

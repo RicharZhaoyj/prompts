@@ -21,12 +21,22 @@ export const metadata: Metadata = {
 export default async function PromptsPage({
   searchParams,
 }: {
-  searchParams?: { category?: string; search?: string }
+  searchParams?: { category?: string; search?: string; q?: string; price?: string; sort?: string }
 }) {
   const category = searchParams?.category
-  const search = searchParams?.search
-  const prompts = await getPrompts(category, search)
-  const categories = await getCategories()
+  const search = searchParams?.search ?? searchParams?.q
+  const price = searchParams?.price ?? ''
+  const sort = searchParams?.sort ?? ''
+  const [allPrompts, categories] = await Promise.all([getPrompts(category, search), getCategories()])
+  const prompts = allPrompts.filter((p) =>
+    price === 'free' ? p.price === 0 :
+    price === 'under10' ? p.price > 0 && p.price < 10 :
+    price === '10to50' ? p.price >= 10 && p.price <= 50 :
+    price === 'over50' ? p.price > 50 : true
+  )
+  if (sort === 'latest') prompts.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+  if (sort === 'priceasc') prompts.sort((a, b) => a.price - b.price)
+  if (sort === 'pricedesc') prompts.sort((a, b) => b.price - a.price)
 
   return (
     <div className="min-h-screen">
@@ -44,13 +54,16 @@ export default async function PromptsPage({
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar Filters */}
           <aside className="lg:w-64 flex-shrink-0">
-            <div className="bg-background border rounded-lg p-6 sticky top-4">
+            <form action="/prompts" method="get" className="bg-background border rounded-lg p-6 lg:sticky lg:top-4">
               <div className="mb-6">
-                <label className="text-sm font-medium mb-2 block">搜索</label>
+                <label htmlFor="prompt-search" className="text-sm font-medium mb-2 block">搜索</label>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <input
                     type="text"
+                    id="prompt-search"
+                    name="search"
+                    defaultValue={search || ""}
                     placeholder="搜索提示词..."
                     className="w-full pl-10 pr-4 py-2 border rounded-md text-sm"
                   />
@@ -58,47 +71,36 @@ export default async function PromptsPage({
               </div>
 
               <div className="mb-6">
-                <label className="text-sm font-medium mb-2 block">分类</label>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="rounded" />
-                    全部
-                  </label>
+                <label htmlFor="prompt-category" className="text-sm font-medium mb-2 block">分类</label>
+                <select id="prompt-category" name="category" defaultValue={category || ""} className="w-full border rounded-md px-3 py-2 text-sm bg-background">
+                  <option value="">全部分类</option>
                   {categories.map((cat) => (
-                    <label key={cat.id} className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" className="rounded" />
-                      {cat.name}
-                    </label>
+                    <option key={cat.id} value={cat.name}>{cat.name}</option>
                   ))}
-                </div>
+                </select>
               </div>
-
               <div className="mb-6">
-                <label className="text-sm font-medium mb-2 block">价格范围</label>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="rounded" />
-                    免费
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="rounded" />
-                    $10 以下
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="rounded" />
-                    $10 - $50
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="rounded" />
-                    $50 以上
-                  </label>
-                </div>
+                <label htmlFor="prompt-price" className="text-sm font-medium mb-2 block">价格范围</label>
+                <select id="prompt-price" name="price" defaultValue={price} className="w-full border rounded-md px-3 py-2 text-sm bg-background">
+                  <option value="">不限</option>
+                  <option value="free">免费</option>
+                  <option value="under10">$10 以下（付费）</option>
+                  <option value="10to50">$10 - $50</option>
+                  <option value="over50">$50 以上</option>
+                </select>
               </div>
-
-              <button className="w-full py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90">
-                应用筛选
-              </button>
-            </div>
+              <div className="mb-6">
+                <label htmlFor="prompt-sort" className="text-sm font-medium mb-2 block">排序</label>
+                <select id="prompt-sort" name="sort" defaultValue={sort} className="w-full border rounded-md px-3 py-2 text-sm bg-background">
+                  <option value="">默认</option>
+                  <option value="latest">最新</option>
+                  <option value="priceasc">价格：低到高</option>
+                  <option value="pricedesc">价格：高到低</option>
+                </select>
+              </div>
+              <button type="submit" className="w-full py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90">应用筛选</button>
+              <Link href="/prompts" className="block text-center text-sm mt-3 text-muted-foreground underline">清除筛选</Link>
+            </form>
 
             {/* 姊妹站点联动卡片 */}
             <div className="mt-8 space-y-3">
@@ -134,20 +136,8 @@ export default async function PromptsPage({
           </aside>
 
           {/* Main Content */}
-          <main className="flex-1">
-            {/* Sort & Results */}
-            <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-muted-foreground">显示 {prompts.length} 个结果</p>
-              <div className="flex items-center gap-2">
-                <span className="text-sm">排序:</span>
-                <select className="border rounded-md px-3 py-1 text-sm">
-                  <option>默认</option>
-                  <option>最新</option>
-                  <option>价格: 低到高</option>
-                  <option>价格: 高到低</option>
-                </select>
-              </div>
-            </div>
+          <main className="flex-1 min-w-0">
+            <p className="text-sm text-muted-foreground mb-6">显示 {prompts.length} 个结果</p>
 
             {/* Prompts Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -186,28 +176,7 @@ export default async function PromptsPage({
               ))}
             </div>
 
-            {/* Pagination */}
-            <div className="flex items-center justify-center gap-2 mt-12">
-              <button className="px-4 py-2 border rounded-md text-sm font-medium hover:bg-accent disabled:opacity-50" disabled>
-                上一页
-              </button>
-              <button className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium">
-                1
-              </button>
-              <button className="px-4 py-2 border rounded-md text-sm font-medium hover:bg-accent">
-                2
-              </button>
-              <button className="px-4 py-2 border rounded-md text-sm font-medium hover:bg-accent">
-                3
-              </button>
-              <span className="px-2">...</span>
-              <button className="px-4 py-2 border rounded-md text-sm font-medium hover:bg-accent">
-                102
-              </button>
-              <button className="px-4 py-2 border rounded-md text-sm font-medium hover:bg-accent">
-                下一页
-              </button>
-            </div>
+            {prompts.length === 0 && <p className="text-center py-12 text-muted-foreground">没有匹配的模板，请调整筛选条件。</p>}
           </main>
         </div>
       </div>
