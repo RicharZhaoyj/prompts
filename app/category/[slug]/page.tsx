@@ -5,7 +5,7 @@ import { ArrowLeft, TrendingUp, Star, CheckCircle2, Sparkles, Zap } from 'lucide
 import { getPromptsByCategory, getCategories, CATEGORIES, getTrendingPrompts } from '@/lib/prompts'
 import { StructuredData } from '@/app/components/structured-data'
 
-type Props = { params: { slug: string } }
+type Props = { params: Promise<{ slug: string }> }
 
 // 场景说明：仅提供操作建议，不使用未经证实的案例和效果数字。
 const CATEGORY_SEO: Record<string, {
@@ -58,7 +58,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cats = await getCategories()
-  const cat = cats.find((c) => c.name === decodeURIComponent(params.slug))
+  const slug = (await params).slug
+  const cat = cats.find((c) => c.name === decodeURIComponent(slug))
   if (!cat) return {}
 
   const seoKey = getSeoKey(cat.name)
@@ -91,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const cats = await getCategories()
-  const categoryName = decodeURIComponent(params.slug)
+  const categoryName = decodeURIComponent((await params).slug)
   const cat = cats.find((c) => c.name === categoryName)
   if (!cat) notFound()
 
@@ -362,7 +363,7 @@ export default async function CategoryPage({ params }: Props) {
               </h3>
               <p className="text-sm text-gray-500 line-clamp-3 leading-6 mb-4">{p.description}</p>
               <div className="flex items-center justify-between pt-3 border-t border-gray-50">
-                <span className="text-xs text-gray-400">{p.price === 0 ? '免费内容' : '查看价格'}</span>
+                <span className="text-xs text-gray-400">{p.price === 0 ? '免费内容' : '暂不开放购买'}</span>
                 <span className="text-xs font-semibold text-purple-600 group-hover:translate-x-1 transition-transform">
                   查看详情 →
                 </span>

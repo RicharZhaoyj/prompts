@@ -10,11 +10,12 @@ import { StructuredData } from './components/structured-data'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
+  ...(process.env.NEXT_PUBLIC_PROMPTS_PREVIEW_ONLY === "1" ? { robots: { index: false, follow: false } } : {}),
   title: {
     default: 'AI提示词库2026 | ChatGPT、Midjourney、Claude免费与付费Prompt模板',
     template: '%s | PromptMarket - AI提示词库',
   },
-  description: '国内高质量AI提示词库2026，收录ChatGPT/GPT-5、Midjourney、Claude、Stable Diffusion/Flux等主流AI工具精选Prompt模板。免费内容一键复制，优质付费模板明确标注，覆盖写作、编程、设计、营销、办公与副业场景。',
+  description: '国内高质量AI提示词库2026，收录ChatGPT/GPT-5、Midjourney、Claude、Stable Diffusion/Flux等主流AI工具精选Prompt模板。免费内容一键复制，优质标价模板暂不开放购买，覆盖写作、编程、设计、营销、办公与副业场景。',
   keywords: 'AI提示词,ChatGPT提示词,Midjourney提示词,Claude提示词,Stable Diffusion提示词,Flux提示词,提示词模板,提示词免费,提示词工程,Prompt市场,AI写作提示词,AI绘画提示词,GPT-5提示词,AI办公提效,提示词优化技巧',
   authors: [{ name: 'PromptMarket' }],
   creator: 'PromptMarket',

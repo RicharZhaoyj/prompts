@@ -33,7 +33,7 @@ export async function TrendingPrompts() {
             </div>
 
             <div className="flex-shrink-0 font-semibold">
-              {prompt.price > 0 ? `${prompt.price}` : '免费'}
+              {prompt.price > 0 ? `${prompt.price} · 暂不开放` : '免费'}
             </div>
           </Link>
         ))}

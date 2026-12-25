@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-1BWZN3C49H'
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 function AnalyticsContent() {
   const pathname = usePathname()
@@ -45,6 +45,7 @@ function AnalyticsContent() {
 }
 
 function Analytics() {
+  if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID)) return null
   return (
     <>
       <Script

@@ -83,14 +83,14 @@ export function Navbar() {
             href="/login"
             className="px-4 py-2 text-sm font-medium rounded-md border hover:bg-accent"
           >
-            登录
+            登录暂未开放
           </Link>
           <Link
             href="/dashboard"
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
           >
             <User className="w-4 h-4" />
-            仪表盘
+            账户暂未开放
           </Link>
         </div>
 
@@ -196,14 +196,14 @@ export function Navbar() {
                 className="block px-4 py-3 rounded-md border text-center hover:bg-accent"
                 onClick={() => setIsMenuOpen(false)}
               >
-                登录
+                登录暂未开放
               </Link>
               <Link
                 href="/dashboard"
                 className="block px-4 py-3 rounded-md bg-primary text-primary-foreground text-center"
                 onClick={() => setIsMenuOpen(false)}
               >
-                仪表盘
+                账户暂未开放
               </Link>
             </div>
           </div>

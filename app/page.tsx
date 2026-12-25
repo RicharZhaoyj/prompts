@@ -10,7 +10,7 @@ import { FAQSchema } from './components/faq-schema'
 const HOME_FAQS = [
   {
     question: 'PromptMarket上的AI提示词是免费的吗？',
-    answer: 'PromptMarket同时提供免费和付费提示词：免费提示词无需注册即可一键复制，部分目录条目带价格标注。付费内容会在详情页明确标注，免费内容以详情页标注为准。',
+    answer: 'PromptMarket同时提供免费提示词及暂不开放购买的标价条目：免费提示词无需注册即可一键复制，部分目录条目带价格标注。标价内容暂不开放购买，免费内容以详情页标注为准。',
   },
   {
     question: '提示词支持哪些AI工具？怎么使用？',
@@ -30,7 +30,7 @@ const HOME_FAQS = [
   },
   {
     question: 'PromptMarket和其他提示词网站有什么区别？',
-    answer: '四大差异化：1) 质量优先：按任务场景整理，模型输出需要自行核查；2) 中文友好：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) 姊妹生态：与AI工具推荐(tools.link.cn)、AI资讯(ai.link.cn)等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) 免费与付费分层：免费内容零门槛，部分条目标注价格。',
+    answer: '四大差异化：1) 质量优先：按任务场景整理，模型输出需要自行核查；2) 中文友好：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) 姊妹生态：与AI工具推荐(tools.link.cn)、AI资讯(ai.link.cn)等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) 免费与付费分层：免费内容零门槛，部分条目标注价格，暂不开放购买。',
   },
 ]
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   keywords: 'AI提示词, ChatGPT提示词, Midjourney提示词, Claude提示词, Stable Diffusion提示词, 提示词模板, 提示词免费, 提示词工程, Prompt市场, AI写作提示词, AI绘画提示词, GPT-5提示词, Flux提示词, AI办公提效, PromptMarket',
   openGraph: {
     title: 'AI提示词库2026 | ChatGPT、Midjourney、Claude免费与付费Prompt模板',
-    description: '120+精选AI提示词，覆盖写作、编程、设计、营销与副业场景，免费内容一键复制，付费模板明确标注。',
+    description: '120+精选AI提示词，覆盖写作、编程、设计、营销与副业场景，免费内容一键复制，标价模板暂不开放购买。',
     type: 'website',
     url: 'https://prompts.link.cn',
     siteName: 'PromptMarket - AI提示词免费库',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'AI提示词库2026 | ChatGPT、Midjourney、Claude免费与付费Prompt模板',
-    description: '120+精选AI提示词，免费内容一键复制，付费模板明确标注，覆盖写作、编程、设计与营销。',
+    description: '120+精选AI提示词，免费内容一键复制，标价模板暂不开放购买，覆盖写作、编程、设计与营销。',
     creator: '@promptmarket',
     images: ['https://prompts.link.cn/og-image.png'],
   },
@@ -100,8 +100,8 @@ export default async function Home() {
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-center gap-2 text-sm">
             <Gift className="w-4 h-4 text-primary" />
-            <span className="font-medium text-primary">🔥 免费提示词 + 精选付费模板</span>
-            <span className="text-muted-foreground">无需注册即可复制免费内容，付费内容明码标价</span>
+            <span className="font-medium text-primary">🔥 免费模板可复制 · 标价模板暂不开放购买</span>
+            <span className="text-muted-foreground">无需注册即可复制免费内容，付费内容原目录标价，暂不开放购买</span>
           </div>
         </div>
       </div>
@@ -147,7 +147,7 @@ export default async function Home() {
               <CheckCircle className="w-6 h-6 text-green-500" />
               <div className="text-sm">
                 <div className="font-semibold">免费内容可直接用</div>
-                <div className="text-muted-foreground">付费模板明码标价</div>
+                <div className="text-muted-foreground">付费模板原目录标价，暂不开放购买</div>
               </div>
             </div>
             <div className="flex items-center gap-3 justify-center">
@@ -254,7 +254,7 @@ export default async function Home() {
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-xs px-2 py-1 bg-muted rounded-full">{prompt.category}</span>
                     {prompt.price > 0 ? (
-                      <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full">${prompt.price}</span>
+                      <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full">${prompt.price} · 暂不开放</span>
                     ) : (
                       <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">免费</span>
                     )}
@@ -357,7 +357,7 @@ export default async function Home() {
                 PromptMarket上的AI提示词是免费的吗？
               </h3>
               <p className="text-muted-foreground pl-9 leading-relaxed">
-                PromptMarket同时提供免费和付费提示词。免费内容无需注册即可<strong>一键复制</strong>，付费内容会在详情页明确标注价格，适用于ChatGPT、Midjourney、Claude、Stable Diffusion等主流AI工具；现有免费内容会<strong>永久免费</strong>。
+                PromptMarket同时提供免费提示词及暂不开放购买的标价条目。免费内容无需注册即可<strong>一键复制</strong>，付费内容会在详情页标注原价格，暂不开放购买，适用于ChatGPT、Midjourney、Claude、Stable Diffusion等主流AI工具；现有免费内容会<strong>当前免费</strong>。
               </p>
             </div>
             <div className="bg-background rounded-xl p-6 border border-border/50 hover:border-primary/30 transition-colors">
@@ -402,7 +402,7 @@ export default async function Home() {
                 PromptMarket和其他提示词网站有什么区别？
               </h3>
               <p className="text-muted-foreground pl-9 leading-relaxed">
-                <strong>四大差异化</strong>：1) <strong>质量优先</strong>：按任务场景整理，模型输出需要自行核查；2) <strong>中文友好</strong>：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) <strong>姊妹生态</strong>：与<Link href="https://tools.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI工具推荐</Link>、<Link href="https://ai.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI资讯</Link>等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) <strong>免费与付费分层</strong>：免费内容零门槛，部分条目标注价格。
+                <strong>四大差异化</strong>：1) <strong>质量优先</strong>：按任务场景整理，模型输出需要自行核查；2) <strong>中文友好</strong>：为国内用户优化场景（如小红书文案、公众号写作、PPT大纲），不是纯英文翻译；3) <strong>姊妹生态</strong>：与<Link href="https://tools.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI工具推荐</Link>、<Link href="https://ai.link.cn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">AI资讯</Link>等站点联动，从「了解AI→选工具→用好提示词」一站式解决；4) <strong>免费与付费分层</strong>：免费内容零门槛，部分条目标注价格，暂不开放购买。
               </p>
             </div>
           </div>

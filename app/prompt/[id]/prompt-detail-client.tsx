@@ -102,9 +102,8 @@ const getNewsKeywords = (category: string) => {
 
 export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { prompt: Prompt; relatedPrompts?: Prompt[] }) {
   const [copied, setCopied] = useState(false)
-  const [isCheckingOut, setIsCheckingOut] = useState(false)
   const { showToast } = useToast()
-  
+
   // 动态获取分类推荐
   const recommendedTools = getRecommendedTools(prompt.category)
   const newsKeywords = getNewsKeywords(prompt.category)
@@ -112,7 +111,7 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
   const handleCopyPrompt = async () => {
     if (prompt.price > 0) {
       analytics.event('locked_content_attempt', 'monetization', prompt.id, prompt.price)
-      showToast('付费内容请先购买后解锁', 'error')
+      showToast('该内容暂未开放购买', 'error')
       return
     }
 
@@ -124,36 +123,6 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
       setTimeout(() => setCopied(false), 2000)
     } catch {
       showToast('复制失败', 'error')
-    }
-  }
-
-  const handleCheckout = async () => {
-    analytics.beginCheckout(prompt.id, prompt.title, prompt.category, prompt.price)
-    setIsCheckingOut(true)
-
-    try {
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ promptId: prompt.id }),
-      })
-      const data = await response.json()
-
-      if (response.status === 401) {
-        showToast('请先登录后购买', 'error')
-        window.location.href = `/login?callbackUrl=${encodeURIComponent(window.location.pathname)}`
-        return
-      }
-
-      if (!response.ok || !data.url) {
-        throw new Error(data.error || 'Checkout unavailable')
-      }
-
-      window.location.href = data.url
-    } catch {
-      showToast('支付暂不可用，请稍后重试', 'error')
-    } finally {
-      setIsCheckingOut(false)
     }
   }
 
@@ -313,7 +282,7 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
                     </pre>
                     <div className="rounded-lg border border-dashed border-primary/40 bg-primary/5 p-4 text-center">
                       <p className="font-medium">付费内容已锁定</p>
-                      <p className="mt-1 text-sm text-muted-foreground">购买后解锁完整提示词并复制使用</p>
+                      <p className="mt-1 text-sm text-muted-foreground">该内容仅供预览，目前不接受购买</p>
                     </div>
                   </div>
                 ) : (
@@ -334,7 +303,7 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
             </div>
 
             <div className="mb-8">
-              <SocialShare 
+              <SocialShare
                 title={prompt.title}
                 description={prompt.description}
                 url={`/prompt/${prompt.id}`}
@@ -404,23 +373,22 @@ export default function PromptDetailClient({ prompt, relatedPrompts = [] }: { pr
               <div className="mb-6">
                 <div className="text-3xl font-bold mb-2">{prompt.price > 0 ? `$${prompt.price}` : '免费'}</div>
                 <p className="text-sm text-muted-foreground">
-                  {prompt.price > 0 ? '价格以实际购买页面为准' : '无需购买，可直接复制'}
+                  {prompt.price > 0 ? '原目录标价，暂不开放购买' : '无需购买，可直接复制'}
                 </p>
               </div>
 
               {prompt.price > 0 ? (
                 <>
                   <button
-                    onClick={handleCheckout}
-                    disabled={isCheckingOut}
+                    disabled aria-disabled="true"
                     className="w-full py-3 bg-primary text-primary-foreground rounded-md font-medium mb-4 hover:bg-primary/90 flex items-center justify-center gap-2"
                   >
                     <CheckCircle className="w-5 h-5" />
-                    {isCheckingOut ? '正在准备支付…' : '登录并立即购买'}
+                    购买暂未开放
                   </button>
                   <div className="text-center text-sm text-muted-foreground mb-6">
-                    <p>购买流程以实际验证结果为准</p>
-                    <p>交易条件以实际购买页面为准</p>
+                    <p>当前不接受支付</p>
+                    <p>免费模板可直接使用</p>
                   </div>
                 </>
               ) : (

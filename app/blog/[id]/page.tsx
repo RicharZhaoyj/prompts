@@ -610,17 +610,17 @@ AI提示词是你与AI沟通的关键。花时间学习如何写好提示词，�
 }
 
 interface PageProps {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const post = blogPosts[params.id as keyof typeof blogPosts]
+  const post = blogPosts[(await params).id as keyof typeof blogPosts]
   if (!post) {
     return {
       title: '文章未找到 - PromptMarket',
     }
   }
-  const canonical = `https://prompts.link.cn/blog/${params.id}`
+  const canonical = `https://prompts.link.cn/blog/${(await params).id}`
   return {
     title: post.title,
     description: post.content.slice(0, 150),
@@ -643,8 +643,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default function BlogPostPage({ params }: PageProps) {
-  const post = blogPosts[params.id as keyof typeof blogPosts]
+export default async function BlogPostPage({ params }: PageProps) {
+  const post = blogPosts[(await params).id as keyof typeof blogPosts]
   if (!post) {
     notFound()
   }

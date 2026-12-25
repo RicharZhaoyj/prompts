@@ -6,12 +6,12 @@ import PromptDetailClient from './prompt-detail-client'
 import { StructuredData } from '@/app/components/structured-data'
 
 type Props = {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const prompt = await getPromptById(params.id)
-  
+  const prompt = await getPromptById((await params).id)
+
   if (!prompt) {
     return {
       title: '提示词未找到 - PromptMarket',
@@ -64,9 +64,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PromptDetailPage({
   params,
 }: {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
-  const prompt = await getPromptById(params.id)
+  const prompt = await getPromptById((await params).id)
 
   if (!prompt) {
     return (
@@ -82,7 +82,7 @@ export default async function PromptDetailPage({
   }
 
   // 获取相关提示词推荐（同分类、同标签）
-  const relatedPrompts = getRelatedPrompts(params.id, 6)
+  const relatedPrompts = getRelatedPrompts((await params).id, 6)
 
   // 付费正文只在支付验证接口确认后返回，避免随未购买详情页下发完整内容。
   const clientPrompt = prompt.price > 0
@@ -118,7 +118,7 @@ export default async function PromptDetailPage({
         acceptedAnswer: {
           '@type': 'Answer',
           text: prompt.price > 0
-            ? `本${isSkill ? '技能' : '提示词'}为一次性购买内容，价格为${prompt.price}美元。登录后可在线购买，购买功能以页面实际状态为准。`
+            ? `本${isSkill ? '技能' : '提示词'}为一次性购买内容，价格为${prompt.price}美元。该标价内容仅供预览，暂不开放购买。`
             : `本${isSkill ? '技能' : '提示词'}完全免费使用。${isSkill ? '兼容Trae、Cursor、Windsurf等支持SKILL.md格式的AI IDE。' : '兼容ChatGPT/GPT-4/GPT-5、Claude 3/4、文心一言、通义千问、Kimi等所有主流大语言模型。'}复制后直接粘贴到对应工具即可使用。`,
         },
       },

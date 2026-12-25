@@ -40,11 +40,12 @@ export const metadata: Metadata = {
 export default async function SkillsPage({
   searchParams,
 }: {
-  searchParams?: { platform?: string; category?: string; search?: string }
+  searchParams?: Promise<{ platform?: string; category?: string; search?: string }>
 }) {
-  const platform = searchParams?.platform
-  const category = searchParams?.category
-  const search = searchParams?.search
+  const filters = await searchParams
+  const platform = filters?.platform
+  const category = filters?.category
+  const search = filters?.search
   const skills = await getSkills(platform, category, search)
   const categories = await getCategories()
   const skillPlatforms = await getSkillPlatforms()
@@ -323,7 +324,7 @@ export default async function SkillsPage({
                             </span>
                           ) : (
                             <span className="px-3 py-1.5 bg-white/95 backdrop-blur-sm text-gray-900 rounded-full text-xs font-bold shadow-sm">
-                              ${skill.price}
+                              ${skill.price} · 暂不开放
                             </span>
                           )}
                         </div>

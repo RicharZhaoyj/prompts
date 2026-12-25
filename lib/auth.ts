@@ -5,11 +5,11 @@ import type { Session, User } from "next-auth"
 import type { JWT } from "next-auth/jwt"
 
 // 提供默认值，避免构建失败
-const GITHUB_ID = process.env.GITHUB_ID || "dummy-id"
-const GITHUB_SECRET = process.env.GITHUB_SECRET || "dummy-secret"
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "dummy-client-id"
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || "dummy-client-secret"
-const AUTH_SECRET = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "fallback-secret-for-development-please-change-in-production"
+const GITHUB_ID = process.env.GITHUB_ID || ""
+const GITHUB_SECRET = process.env.GITHUB_SECRET || ""
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || ""
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || ""
+const AUTH_SECRET = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET
 
 export const authOptions: AuthOptions = {
   providers: [

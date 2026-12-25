@@ -21,12 +21,13 @@ export const metadata: Metadata = {
 export default async function PromptsPage({
   searchParams,
 }: {
-  searchParams?: { category?: string; search?: string; q?: string; price?: string; sort?: string }
+  searchParams?: Promise<{ category?: string; search?: string; q?: string; price?: string; sort?: string }>
 }) {
-  const category = searchParams?.category
-  const search = searchParams?.search ?? searchParams?.q
-  const price = searchParams?.price ?? ''
-  const sort = searchParams?.sort ?? ''
+  const filters = await searchParams
+  const category = filters?.category
+  const search = filters?.search ?? filters?.q
+  const price = filters?.price ?? ''
+  const sort = filters?.sort ?? ''
   const [allPrompts, categories] = await Promise.all([getPrompts(category, search), getCategories()])
   const prompts = allPrompts.filter((p) =>
     price === 'free' ? p.price === 0 :
@@ -165,7 +166,7 @@ export default async function PromptsPage({
                     <div className="flex items-center justify-between">
                       {prompt.price > 0 ? (
                         <div>
-                          <span className="text-lg font-bold">${prompt.price}</span>
+                          <span className="text-lg font-bold">${prompt.price} · 暂不开放</span>
                         </div>
                       ) : (
                         <span className="text-sm font-medium text-green-700 dark:text-green-400">查看免费提示词</span>
